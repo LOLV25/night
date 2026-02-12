@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>good night🌙✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Georgia', serif;
+            color: white;
+            position: relative;
+        }
+
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .moon {
+            position: fixed;
+            top: 80px;
+            right: 80px;
+            width: 150px;
+            height: 150px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px #ffd700,
+                0 0 100px rgba(255, 215, 0, 0.5),
+                inset -20px -20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            top: 30px;
+            left: 40px;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            bottom: 40px;
+            right: 30px;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 60px #ffd700,
+                    0 0 100px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 0 80px #ffd700,
+                    0 0 120px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        .cloud {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            z-index: 2;
+            animation: float-cloud 60s linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+        }
+
+        .cloud-1 {
+            width: 100px;
+            height: 40px;
+            top: 150px;
+            left: -100px;
+        }
+
+        .cloud-1::before {
+            width: 50px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+        }
+
+        .cloud-1::after {
+            width: 60px;
+            height: 30px;
+            top: -10px;
+            right: 10px;
+        }
+
+        .cloud-2 {
+            width: 120px;
+            height: 45px;
+            top: 250px;
+            left: -120px;
+            animation-delay: -30s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 45px;
+            top: -22px;
+            left: 15px;
+        }
+
+        .cloud-2::after {
+            width: 70px;
+            height: 35px;
+            top: -12px;
+            right: 15px;
+        }
+
+        @keyframes float-cloud {
+            from {
+                left: -200px;
+            }
+            to {
+                left: 100vw;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .content {
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.8),
+                0 0 40px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px rgba(255, 215, 0, 0.8),
+                    0 0 40px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px rgba(255, 215, 0, 1),
+                    0 0 60px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #b19cd9;
+            text-align: center;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 20px 0;
+            box-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.2),
+                inset 0 0 30px rgba(255, 215, 0, 0.05);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 2.2;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-highlight {
+            font-size: 1.6rem;
+            color: #ffd700;
+            font-weight: bold;
+            text-align: center;
+            margin: 35px 0;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .dream-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 
+                0 0 30px rgba(102, 126, 234, 0.5),
+                0 5px 20px rgba(118, 75, 162, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            font-family: 'Georgia', serif;
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        .dream-button:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 50px rgba(102, 126, 234, 0.8),
+                0 8px 30px rgba(118, 75, 162, 0.6);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(102, 126, 234, 0.5),
+                    0 5px 20px rgba(118, 75, 162, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    0 0 45px rgba(102, 126, 234, 0.7),
+                    0 5px 25px rgba(118, 75, 162, 0.6);
+            }
+        }
+
+        .secret-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .secret-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .secret-content {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            backdrop-filter: blur(30px);
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            border-radius: 30px;
+            padding: 60px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.4);
+            animation: modalAppear 0.8s ease-out;
+        }
+
+        @keyframes modalAppear {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .secret-title {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        .secret-text {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .close-button {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+            transition: 0.3s;
+        }
+
+        .close-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.7);
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            z-index: 5;
+            animation: shoot 3s linear;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) rotate(-45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-500px, 500px) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+
+        .signature {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #b19cd9;
+            margin-top: 50px;
+            font-style: italic;
+            text-shadow: 0 0 15px rgba(177, 156, 217, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .moon {
+                top: 40px;
+                right: 40px;
+                width: 100px;
+                height: 100px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .message-card {
+                padding: 30px;
+            }
+
+            .message-text {
+                font-size: 1.2rem;
+            }
+
+            .message-highlight {
+                font-size: 1.3rem;
+            }
+
+            .secret-content {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+
+            .secret-title {
+                font-size: 2rem;
+            }
+
+            .secret-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="stars-canvas"></canvas>
+    
+    <div class="moon"></div>
+    
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="Sunsetz.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="content">
+            <h1 class="main-title">Buenas Noches linda 🌙</h1>
+            <p class="subtitle">Aqui un mensajito antes de dormir 😁...</p>
+
+            <div class="message-card">
+                <p class="message-text">
+                    Antes de que cierres tus ojos y te vayas al mundo de los sueños,
+                    quería que supieras algo...
+                </p>
+                <p class="message-text">
+                    Cada noche, cuando te vas a dormir, te llevas contigo
+                    una parte de mí. Mis pensamientos, mis sonrisas, mis mejores deseos, mis chistes agrios.
+                </p>
+                <p class="message-highlight">
+                    Que esta noche sueñes bonito, que descanses como mereces,
+                    y que mañana despiertes sabiendo que alguien piensa en ti ✨
+                </p>
+                <p class="message-text">
+                    Que las estrellas cuiden tu sueño,
+                    que la luna ilumine tus pensamientos,
+                    y que sepas que aunque estemos a unos 10 minutos de distancia...
+                </p>
+                <p class="message-text" style="font-size: 1.6rem; color: #ffd700; font-weight: bold;">
+                    Siempre estás en mi mente y en mi corazón jeje
+                </p>
+            </div>
+
+            <button class="dream-button" onclick="showSecret()">
+                Toca aquí antes de dormir 🌟
+            </button>
+
+            <p class="signature">
+                Dulces sueños 🌙💤<br>
+                Que descanses mucho bendiciones❤️
+            </p>
+        </div>
+    </div>
+
+    <div class="secret-modal" id="secretModal">
+        <div class="secret-content">
+            <h2 class="secret-title">Para Ti 💫</h2>
+            <p class="secret-text">
+                Cada estrella que ves en el cielo esta noche
+                es un deseo que tengo para ti.
+            </p>
+            <p class="secret-text">
+                Que duermas tranquila, que sueñes bonito,
+                y que mañana despiertes con una sonrisa.
+            </p>
+            <p class="secret-text" style="font-size: 1.8rem; color: #ffd700; margin-top: 30px;">
+                Eres increíble, princesita 🌟<br>
+                No lo olvides nunca 💕
+            </p>
+            <button class="close-button" onclick="closeSecret()">
+                Gracias 🥰
+            </button>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('backgroundMusic');
+            audio.volume = 0.3;
+            audio.play().catch(e => {
+                console.log('Click anywhere to play music');
+            });
+        });
+
+        document.addEventListener('click', function playOnce() {
+            const audio = document.getElementById('backgroundMusic');
+            audio.play();
+            document.removeEventListener('click', playOnce);
+        }, { once: true });
+
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const stars = [];
+        const starCount = 200;
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speed = Math.random() * 0.5;
+                this.opacity = Math.random();
+                this.twinkleSpeed = Math.random() * 0.02;
+            }
+
+            update() {
+                this.opacity += this.twinkleSpeed;
+                if (this.opacity > 1 || this.opacity < 0) {
+                    this.twinkleSpeed *= -1;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (this.size > 1) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity * 0.3})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        for (let i = 0; i < starCount; i++) {
+            stars.push(new Star());
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+
+        animateStars();
+
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.top = Math.random() * 50 + '%';
+            star.style.right = '0';
+            document.body.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, 3000);
+        }
+
+        setInterval(createShootingStar, 5000);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        function showSecret() {
+            const modal = document.getElementById('secretModal');
+            modal.classList.add('show');
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createShootingStar, i * 500);
+            }
+        }
+
+        function closeSecret() {
+            const modal = document.getElementById('secretModal');
+            modal.classList.remove('show');
+        }
+    </script>
+
+</body>
+</html>
